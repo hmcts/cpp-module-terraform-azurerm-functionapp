@@ -97,6 +97,19 @@ variable "public_network_access_override" {
   default     = true
 }
 
+variable "create_private_endpoint" {
+  description = "Override private endpoint creation independently of public network access. Null preserves existing module behaviour."
+  type        = bool
+  default     = null
+}
+
+variable "manage_private_dns_a_record" {
+  description = "Manage a standalone private DNS A record instead of DNS records through a private DNS zone group."
+  type        = bool
+  default     = false
+  nullable    = false
+}
+
 variable "storage_account_access_key" {
   type        = string
   description = "Storage account access key to be used by function app"
