@@ -363,6 +363,15 @@ data "azurerm_function_app_host_keys" "main" {
   resource_group_name = var.resource_group_name
 }
 
+
+resource "azurerm_key_vault_secret" "function_app_key" {
+  count        = var.create_function_app && var.update_kv_host_key ? 1 : 0
+  name         = "${var.function_app_name}-host-key"
+  value        = data.azurerm_function_app_host_keys.main[0].primary_key
+  key_vault_id = var.key_vault_id
+  content_type = "Azure Function host key Master"
+}
+
 resource "azurerm_app_service_public_certificate" "functionapp" {
   for_each             = var.create_function_app ? var.cert_contents : {}
   resource_group_name  = var.resource_group_name
