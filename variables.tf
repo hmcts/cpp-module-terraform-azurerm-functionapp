@@ -300,3 +300,9 @@ variable "storage_account_is_public_enable_map" {
   description = "flag to create appsettings"
   default     = false
 }
+
+variable "update_kv_host_key" {
+  description = "Whether to push the Function App host key into Key Vault"
+  type        = bool
+  default     = false
+}

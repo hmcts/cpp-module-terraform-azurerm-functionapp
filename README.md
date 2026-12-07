@@ -89,6 +89,7 @@ provider. No production provider constraint or consumer was changed.
 | Name | Type |
 |------|------|
 | [azurerm_app_service_public_certificate.functionapp](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/app_service_public_certificate) | resource |
+| [azurerm_key_vault_secret.function_app_key](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/key_vault_secret) | resource |
 | [azurerm_linux_function_app.linux_function](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/linux_function_app) | resource |
 | [azurerm_monitor_autoscale_setting.auto](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/monitor_autoscale_setting) | resource |
 | [azurerm_private_dns_a_record.dns_record](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/private_dns_a_record) | resource |
@@ -153,6 +154,7 @@ provider. No production provider constraint or consumer was changed.
 | <a name="input_subnet_ingress_cidr"></a> [subnet\_ingress\_cidr](#input\_subnet\_ingress\_cidr) | Vnet Subnet CIDR for PEs | `list(string)` | `[]` | no |
 | <a name="input_subnet_ingress_id"></a> [subnet\_ingress\_id](#input\_subnet\_ingress\_id) | Subnet ID to use for PE | `string` | `null` | no |
 | <a name="input_tags"></a> [tags](#input\_tags) | n/a | `map(string)` | `{}` | no |
+| <a name="input_update_kv_host_key"></a> [update\_kv\_host\_key](#input\_update\_kv\_host\_key) | Whether to push the Function App host key into Key Vault | `bool` | `false` | no |
 | <a name="input_vnet_name"></a> [vnet\_name](#input\_vnet\_name) | Vnet Name for Private Subnets | `string` | `""` | no |
 | <a name="input_vnet_rg_name"></a> [vnet\_rg\_name](#input\_vnet\_rg\_name) | Vnet Resource Group Name for Private Subnets | `string` | `""` | no |
 
