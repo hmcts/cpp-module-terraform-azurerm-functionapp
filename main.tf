@@ -175,6 +175,7 @@ resource "azurerm_linux_function_app" "linux_function" {
       application_insights_connection_string = lookup(site_config.value, "application_insights_connection_string", null)
       application_insights_key               = lookup(site_config.value, "application_insights_key", null)
       vnet_route_all_enabled                 = lookup(site_config.value, "vnet_route_all_enabled", null)
+      runtime_scale_monitoring_enabled       = lookup(site_config.value, "runtime_scale_monitoring_enabled", null)
       dynamic "cors" {
         for_each = lookup(site_config.value, "cors", null) == null ? [] : ["cors"]
         content {
